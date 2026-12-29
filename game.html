@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugando — MateQuest</title>
+  <link rel="stylesheet" href="./static/css/main.css">
+  <link rel="stylesheet" href="./static/css/game.css">
+  <link rel="stylesheet" href="./static/css/animations.css">
+</head>
+<body data-page="game" class="page-game theme-selva">
+  <main class="game-shell">
+    <!-- HUD del Juego -->
+    <header class="game-topbar">
+      <div class="game-topbar-row">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <a href="./map.html" class="btn btn-ghost" style="padding:8px 14px;font-size:0.9rem;">← Mapa</a>
+          <h1 id="game-level-title" class="game-title">Nivel 1 · Fácil</h1>
+        </div>
+
+        <div class="game-hud-right">
+          <div id="hud-hearts" class="hearts-group" title="Corazones restantes"></div>
+          <span class="hud-pill coins-pill" title="Monedas">🪙 <strong id="hud-coins">0</strong></span>
+          <span class="hud-pill xp-pill" title="XP">⚡ <strong id="hud-xp">0</strong></span>
+          <span class="hud-pill stars-pill" title="Estrellas globales">⭐ <strong id="hud-global-stars">0/180</strong></span>
+          <button id="btn-sound" type="button" class="btn btn-ghost" style="padding:7px 12px;font-size:0.85rem;">🔊 Sonido</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div>
+          <div class="progress-meta">
+            <span id="hud-progress-text">Ejercicio 1 de 5</span>
+            <span>Meta: 100% para aprobar</span>
+          </div>
+          <div class="progress-track">
+            <div id="hud-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="timer-box" title="Cronómetro visual suave para bonus de 3 estrellas">
+          <div class="timer-top">
+            <span>⏱️ <span id="hud-timer">00:00</span></span>
+            <span id="hud-potential-stars"></span>
+          </div>
+          <div class="bonus-bar">
+            <div id="bonus-time-fill" class="bonus-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mascota guía Drako -->
+    <section class="mascot-strip">
+      <div id="game-mascot-avatar" class="mascot-mini anim-float"></div>
+      <div id="game-mascot-text" class="mascot-bubble-inline">¡Tú puedes! Vamos por el 100%.</div>
+      <button id="btn-hint" type="button" class="btn btn-warning" style="padding:10px 16px;font-size:0.9rem;">
+        💡 Pista (-5 🪙)
+      </button>
+    </section>
+
+    <!-- Tarjeta de Ejercicio -->
+    <section id="question-card" class="question-card">
+      <div class="question-meta-row">
+        <span id="interaction-type-badge" class="interaction-badge">Desafío</span>
+        <span style="font-size:0.84rem;font-weight:800;color:#64748B;">Sin repeticiones</span>
+      </div>
+
+      <h2 id="question-prompt" class="question-prompt">Cargando ejercicio...</h2>
+      <div id="question-visual" class="question-visual" hidden></div>
+      <div id="question-hint-box" class="hint-box" hidden></div>
+      <div id="interaction-area"></div>
+    </section>
+  </main>
+
+  <!-- Modal de Resultados del Subnivel -->
+  <div id="result-modal" class="modal-backdrop" hidden>
+    <div class="modal-card result-modal-card anim-pop-in">
+      <h2 id="modal-title" style="margin:0 0 6px;">Resultado</h2>
+      <p id="modal-subtitle" style="margin:0;color:#475569;font-weight:700;"></p>
+
+      <div id="modal-stars" class="result-stars-row"></div>
+      <div id="modal-stats" class="result-stats-grid"></div>
+      <div id="modal-rewards" class="rewards-stack"></div>
+
+      <div class="modal-actions">
+        <button id="btn-modal-retry" type="button" class="btn btn-warning">🔄 Reintentar</button>
+        <button id="btn-modal-next" type="button" class="btn btn-success" disabled>Siguiente subnivel →</button>
+        <button id="btn-modal-map" type="button" class="btn btn-ghost">🗺️ Mapa</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./static/js/levels-data.js"></script>
+  <script src="./static/js/ui.js"></script>
+  <script src="./static/js/storage.js"></script>
+  <script src="./static/js/exercises.js"></script>
+  <script src="./static/js/game.js"></script>
+  <script src="./static/js/main.js"></script>
+</body>
+</html>

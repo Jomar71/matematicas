@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Drako, mascota dragón de MateQuest">
+  <defs>
+    <linearGradient id="drakoBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ED321"/>
+      <stop offset="100%" stop-color="#3CA55C"/>
+    </linearGradient>
+    <linearGradient id="drakoBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FFD54F"/>
+    </linearGradient>
+  </defs>
+  <!-- Alas -->
+  <path d="M22 65 Q4 42 26 44 Q32 52 34 62 Z" fill="#F5A623" stroke="#C77B08" stroke-width="2.5"/>
+  <path d="M98 65 Q116 42 94 44 Q88 52 86 62 Z" fill="#F5A623" stroke="#C77B08" stroke-width="2.5"/>
+  <!-- Cuerpo -->
+  <ellipse cx="60" cy="76" rx="30" ry="28" fill="url(#drakoBody)" stroke="#2B7A3D" stroke-width="3"/>
+  <ellipse cx="60" cy="80" rx="18" ry="18" fill="url(#drakoBelly)"/>
+  <!-- Cabeza -->
+  <circle cx="60" cy="44" r="26" fill="url(#drakoBody)" stroke="#2B7A3D" stroke-width="3"/>
+  <!-- Cuernitos -->
+  <polygon points="41,24 34,9 49,19" fill="#FFD700" stroke="#C77B08" stroke-width="2"/>
+  <polygon points="79,24 86,9 71,19" fill="#FFD700" stroke="#C77B08" stroke-width="2"/>
+  <!-- Ojos -->
+  <circle cx="49" cy="42" r="6.5" fill="#FFFFFF"/>
+  <circle cx="71" cy="42" r="6.5" fill="#FFFFFF"/>
+  <circle cx="50.5" cy="42" r="3.5" fill="#1F2937"/>
+  <circle cx="72.5" cy="42" r="3.5" fill="#1F2937"/>
+  <circle cx="52" cy="40.5" r="1.4" fill="#FFFFFF"/>
+  <circle cx="74" cy="40.5" r="1.4" fill="#FFFFFF"/>
+  <!-- Mejillas y sonrisa -->
+  <ellipse cx="41" cy="50" rx="4" ry="2.5" fill="#FF8A80" opacity="0.7"/>
+  <ellipse cx="79" cy="50" rx="4" ry="2.5" fill="#FF8A80" opacity="0.7"/>
+  <path d="M51 53 Q60 61 69 53" fill="none" stroke="#1B4D27" stroke-width="3" stroke-linecap="round"/>
+  <!-- Estrella mágica en el pecho -->
+  <polygon points="60,70 62.5,76 69,76.5 64,80.5 65.5,87 60,83.5 54.5,87 56,80.5 51,76.5 57.5,76" fill="#9013FE"/>
+</svg>

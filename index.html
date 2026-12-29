@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MateQuest — Aventura RPG de Matemáticas</title>
+  <link rel="stylesheet" href="./static/css/main.css">
+  <link rel="stylesheet" href="./static/css/animations.css">
+</head>
+<body data-page="index">
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-bubble b1"></div>
+    <div class="bg-bubble b2"></div>
+    <div class="bg-bubble b3"></div>
+  </div>
+
+  <main class="app-shell">
+    <header class="hero-header">
+      <div class="brand-pill">✨ Juego RPG Educativo · 9 a 12 años</div>
+      <h1 class="hero-title">MateQuest</h1>
+      <p class="hero-subtitle">
+        Conquista 15 mundos matemáticos, supera 60 pruebas con el 100%, colecciona 180 estrellas y conviértete en Gran Matemago.
+      </p>
+    </header>
+
+    <section class="index-grid">
+      <!-- Mascota guía y reglas -->
+      <article class="card mascot-card">
+        <div id="index-mascot" class="mascot-stage anim-float"></div>
+        <div class="speech-bubble">
+          ¡Hola! Soy <strong>Drako</strong>, tu dragón guía. Tu progreso se guarda automáticamente en este navegador.
+        </div>
+        <ul class="rules-highlights">
+          <li>⭐ <strong>100% para aprobar:</strong> 5/5 en pruebas normales y 6/6 contra el Jefe.</li>
+          <li>🏆 <strong>Nivel Perfecto (12/12):</strong> Gana la insignia <em>Matemago</em> y +50 monedas.</li>
+          <li>🎯 <strong>Misiones Diarias:</strong> Retos nuevos cada día para sumar monedas extra.</li>
+          <li>🎮 <strong>3 Mecánicas:</strong> Opción múltiple, teclado numérico y arrastrar y soltar.</li>
+        </ul>
+      </article>
+
+      <!-- Tarjeta de perfil existente (si ya hay guardado en localStorage) -->
+      <article id="existing-profile-card" class="card anim-pop-in" hidden>
+        <div class="profile-summary-head">
+          <div id="saved-avatar"></div>
+          <div>
+            <h2 id="saved-name" style="margin:0;">Aventurero</h2>
+            <div id="saved-rank" style="color:#9013FE;font-weight:800;margin-top:4px;">Nivel 1</div>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="mini-stat"><span>⭐ Estrellas Totales</span><strong id="saved-stars">0/180</strong></div>
+          <div class="mini-stat"><span>🪙 Monedas</span><strong id="saved-coins">0</strong></div>
+          <div class="mini-stat"><span>⚡ Experiencia</span><strong id="saved-xp">0 XP</strong></div>
+          <div class="mini-stat"><span>🔥 Racha Diaria</span><strong id="saved-streak">1 día</strong></div>
+        </div>
+
+        <div class="action-stack">
+          <button id="btn-continue-adventure" type="button" class="btn btn-primary">
+            🗺️ Ir al Mapa del Mundo
+          </button>
+          <button id="btn-resume-last" type="button" class="btn btn-success">
+            ⚡ Seguir mi último subnivel
+          </button>
+          <div class="action-row">
+            <button id="btn-edit-profile" type="button" class="btn btn-ghost" style="flex:1;">✏️ Editar Avatar</button>
+            <button id="btn-reset-save" type="button" class="btn btn-danger-ghost" style="flex:1;">🗑️ Nueva Partida</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tarjeta de creación / edición de perfil -->
+      <article id="create-profile-card" class="card anim-pop-in">
+        <h2 style="margin-top:0;">Crea tu Avatar de Aventurero</h2>
+        <form id="profile-form">
+          <div class="avatar-preview-row">
+            <div id="avatar-preview"></div>
+            <div style="flex:1;">
+              <label for="player-name" class="form-label" style="margin-top:0;">Tu nombre</label>
+              <input id="player-name" class="text-input" type="text" maxlength="20" placeholder="Ej. Valentina, Diego..." required>
+            </div>
+          </div>
+
+          <span class="form-label">Elige tu color mágico</span>
+          <div id="color-picker" class="color-picker"></div>
+
+          <span class="form-label">Elige tu icono de héroe</span>
+          <div id="icon-picker" class="icon-picker"></div>
+
+          <button type="submit" class="btn btn-success" style="width:100%;font-size:1.1rem;padding:15px;">
+            🚀 ¡Comenzar Aventura!
+          </button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <!-- Scripts clásicos compatibles 100% con file:// y GitHub Pages -->
+  <script src="./static/js/levels-data.js"></script>
+  <script src="./static/js/ui.js"></script>
+  <script src="./static/js/storage.js"></script>
+  <script src="./static/js/main.js"></script>
+</body>
+</html>

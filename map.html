@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa del Mundo — MateQuest</title>
+  <link rel="stylesheet" href="./static/css/main.css">
+  <link rel="stylesheet" href="./static/css/animations.css">
+</head>
+<body data-page="map">
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-bubble b1"></div>
+    <div class="bg-bubble b2"></div>
+    <div class="bg-bubble b3"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- HUD Superior -->
+    <header class="top-hud">
+      <div class="hud-player">
+        <div id="hud-avatar"></div>
+        <div>
+          <h2 id="hud-player-name">Aventurero</h2>
+          <small id="hud-player-rank">Nv.1 Aprendiz Numérico</small>
+        </div>
+      </div>
+
+      <div class="hud-counters">
+        <span class="hud-pill stars-pill" title="Estrellas globales">⭐ <strong id="hud-stars-count">0/180</strong></span>
+        <span class="hud-pill coins-pill" title="Monedas disponibles">🪙 <strong id="hud-coins-count">0</strong></span>
+        <span class="hud-pill xp-pill" title="Experiencia total">⚡ <strong id="hud-xp-count">0 XP</strong></span>
+        <span class="hud-pill" title="Racha diaria">🔥 <strong id="hud-streak-count">1d</strong></span>
+        <a href="./index.html" class="btn btn-ghost" style="padding:8px 14px;font-size:0.9rem;">👤 Perfil</a>
+      </div>
+    </header>
+
+    <section class="map-layout">
+      <!-- 15 Islas / Niveles -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+          <h1 style="margin:0;font-size:1.6rem;">🗺️ Mapa de los 15 Mundos</h1>
+          <span style="font-weight:800;color:#475569;font-size:0.92rem;">Aprueba los 4 subniveles al 100% para desbloquear el siguiente mundo</span>
+        </div>
+        <div id="world-map-grid" class="world-map-grid"></div>
+      </div>
+
+      <!-- Sidebar: Drako, Misiones Diarias e Insignias -->
+      <aside class="sidebar-stack">
+        <section class="card sidebar-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div id="map-mascot-icon" style="width:68px;height:68px;flex-shrink:0;" class="anim-float"></div>
+            <p style="margin:0;font-weight:700;font-size:0.9rem;color:#1E3A8A;">
+              ¡Haz clic en un mundo desbloqueado para elegir su subnivel! Consigue 12/12 estrellas para ganar tu insignia.
+            </p>
+          </div>
+        </section>
+
+        <section class="card sidebar-card">
+          <h3>🎯 Misiones Diarias</h3>
+          <div id="daily-missions-list"></div>
+        </section>
+
+        <section class="card sidebar-card">
+          <h3>🏅 Insignias de Matemago</h3>
+          <div id="badges-list" class="badges-list"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Modal de Subniveles (4 botones: Fácil, Medio, Difícil, Jefe) -->
+  <div id="sublevel-modal" class="modal-backdrop" hidden>
+    <div id="sublevel-panel" class="modal-card sublevel-panel anim-pop-in">
+      <div class="submodal-header">
+        <div>
+          <h2 id="submodal-title">Nivel 1</h2>
+          <p id="submodal-desc">Descripción del nivel</p>
+        </div>
+        <button id="btn-close-submodal" type="button" class="close-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="submodal-stars" class="submodal-stars-badge">0/12 estrellas</div>
+      <div id="sublevel-list" class="sublevel-list"></div>
+    </div>
+  </div>
+
+  <script src="./static/js/levels-data.js"></script>
+  <script src="./static/js/ui.js"></script>
+  <script src="./static/js/storage.js"></script>
+  <script src="./static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* ============================================================================
+   MateQuest - Animaciones CSS (animations.css)
+   Estrella ganada (escala + brillo), Shake en error, Flotación y Pop-in
+   ============================================================================ */
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-10px); }
+  36% { transform: translateX(10px); }
+  54% { transform: translateX(-8px); }
+  72% { transform: translateX(8px); }
+  88% { transform: translateX(-4px); }
+}
+
+@keyframes starPopGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-35deg);
+    filter: drop-shadow(0 0 0 rgba(255, 215, 0, 0));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.28) rotate(10deg);
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.95));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.55));
+  }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.65); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 215, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+.anim-float {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+.anim-shake {
+  animation: shakeError 0.48s ease;
+}
+
+.anim-star-pop {
+  display: inline-block;
+  animation: starPopGlow 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.anim-pop-in {
+  animation: popIn 0.28s ease-out both;
+}
+
+.island-node.current-focus.unlocked {
+  animation: pulseRing 2.2s infinite;
+}
