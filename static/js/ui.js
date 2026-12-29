@@ -90,9 +90,52 @@ window.MateQuest.UI = (function () {
   };
 
   // =========================================================================
-  // 2. ICONOS SVG INLINE (Avatares, Mascota, Monedas, Estrellas, Candados)
+  // 2. ICONOS SVG INLINE (Avatares incluyendo "Flacuchis", Mascota, Monedas, Estrellas)
   // =========================================================================
+  function getFlacuchisSVG(mood) {
+    const mouth =
+      mood === "sad"
+        ? `<path d="M26 42 Q32 38 38 42" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>`
+        : mood === "excited"
+          ? `<path d="M25 38 Q32 46 39 38 Z" fill="#9A3412"/>`
+          : `<path d="M26 39 Q32 44 38 39" fill="none" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>`;
+
+    return `<svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="Avatar Flacuchis">
+      <circle cx="32" cy="32" r="30" fill="currentColor" opacity="0.14"/>
+      <text x="8" y="19" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="9" fill="#F5A623">+</text>
+      <text x="51" y="18" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="9" fill="#9013FE">×</text>
+      <!-- Capa y torso esbelto -->
+      <path d="M16 60 Q19 45 32 44 Q45 45 48 60 Z" fill="currentColor"/>
+      <path d="M22 44 Q32 50 42 44 Q40 49 32 50 Q24 49 22 44 Z" fill="#F5A623"/>
+      <rect x="29" y="38" width="6" height="8" rx="3" fill="#FCD5B5"/>
+      <!-- Cabeza alargada y amigable -->
+      <ellipse cx="32" cy="28" rx="12" ry="13.5" fill="#FCD5B5" stroke="#E0A97E" stroke-width="1.2"/>
+      <circle cx="19.5" cy="29" r="2.7" fill="#FCD5B5"/>
+      <circle cx="44.5" cy="29" r="2.7" fill="#FCD5B5"/>
+      <!-- Cabello despeinado aventurero -->
+      <path d="M20 24 Q20 11 32 11 Q44 11 44 24 Q40 17 35 18 Q32 13 28 18 Q24 16 20 24 Z" fill="#3B2314"/>
+      <path d="M29 12 Q31 5 36 10 Q33 9 32 12 Z" fill="#3B2314"/>
+      <!-- Lentes de genio matemático -->
+      <rect x="21.5" y="24" width="9" height="7.5" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+      <rect x="33.5" y="24" width="9" height="7.5" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
+      <line x1="30.5" y1="27.5" x2="33.5" y2="27.5" stroke="#1E293B" stroke-width="1.7"/>
+      <circle cx="26" cy="27.7" r="2" fill="#1E293B"/>
+      <circle cx="38" cy="27.7" r="2" fill="#1E293B"/>
+      <circle cx="26.7" cy="27" r="0.7" fill="#FFFFFF"/>
+      <circle cx="38.7" cy="27" r="0.7" fill="#FFFFFF"/>
+      <ellipse cx="23" cy="34" rx="2" ry="1.1" fill="#FB7185" opacity="0.6"/>
+      <ellipse cx="41" cy="34" rx="2" ry="1.1" fill="#FB7185" opacity="0.6"/>
+      ${mouth}
+      <!-- Estrella dorada en el pecho -->
+      <polygon points="32,51 33.3,54 36.5,54.3 34,56.3 34.8,59.3 32,57.6 29.2,59.3 30,56.3 27.5,54.3 30.7,54" fill="#FFD700"/>
+    </svg>`;
+  }
+
   const AVATAR_ICONS = {
+    flacuchis: {
+      label: "Flacuchis",
+      svg: getFlacuchisSVG("happy")
+    },
     dragon: {
       label: "Dragón",
       svg: `<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="34" r="20" fill="currentColor" opacity="0.22"/><path d="M18 18 L12 8 L24 14 Z M46 18 L52 8 L40 14 Z" fill="#FFD700"/><circle cx="32" cy="34" r="18" fill="currentColor"/><circle cx="25" cy="31" r="4" fill="#fff"/><circle cx="39" cy="31" r="4" fill="#fff"/><circle cx="26" cy="31" r="2" fill="#1e293b"/><circle cx="40" cy="31" r="2" fill="#1e293b"/><path d="M25 41 Q32 47 39 41" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`
@@ -188,10 +231,27 @@ window.MateQuest.UI = (function () {
     return `<svg class="icon-heart ${alive ? "heart-alive" : "heart-lost"}" viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true"><path d="M32 56 C32 56 8 40 8 22 C8 13 15 8 22 8 C27 8 30 11 32 15 C34 11 37 8 42 8 C49 8 56 13 56 22 C56 40 32 56 32 56 Z" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/></svg>`;
   }
 
-  function getAvatarHTML(iconKey, color, sizeClass) {
-    const entry = AVATAR_ICONS[iconKey] || AVATAR_ICONS.dragon;
+  function getAvatarHTML(iconKey, color, sizeClass, mood) {
     const c = color || "#4A90E2";
-    return `<div class="avatar-badge ${sizeClass || ""}" style="color:${c}; border-color:${c};">${entry.svg}</div>`;
+    let svg;
+    if (iconKey === "flacuchis" && mood) {
+      svg = getFlacuchisSVG(mood);
+    } else {
+      const entry = AVATAR_ICONS[iconKey] || AVATAR_ICONS.flacuchis;
+      svg = entry.svg;
+    }
+    return `<div class="avatar-badge ${sizeClass || ""}" style="color:${c}; border-color:${c};">${svg}</div>`;
+  }
+
+  /**
+   * Muestra un texto flotante animado (+10 XP, ¡COMBO!) sobre la tarjeta
+   */
+  function showFloatingReward(text, isGold) {
+    const el = document.createElement("div");
+    el.className = `floating-reward ${isGold ? "floating-gold" : ""}`;
+    el.textContent = text;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1150);
   }
 
   // =========================================================================
@@ -282,6 +342,7 @@ window.MateQuest.UI = (function () {
   return {
     Sound,
     AVATAR_ICONS,
+    getFlacuchisSVG,
     getMascotSVG,
     getStarSVG,
     getStarsRowHTML,
@@ -289,6 +350,7 @@ window.MateQuest.UI = (function () {
     getLockSVG,
     getHeartSVG,
     getAvatarHTML,
+    showFloatingReward,
     launchConfetti,
     showToast
   };

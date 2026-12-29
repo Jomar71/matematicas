@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mapa del Mundo — MateQuest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/main.css">
   <link rel="stylesheet" href="./static/css/animations.css">
 </head>
@@ -12,6 +15,12 @@
     <div class="bg-bubble b1"></div>
     <div class="bg-bubble b2"></div>
     <div class="bg-bubble b3"></div>
+    <span class="math-floater m1">+</span>
+    <span class="math-floater m2">×</span>
+    <span class="math-floater m3">÷</span>
+    <span class="math-floater m4">%</span>
+    <span class="math-floater m5">★</span>
+    <span class="math-floater m6">½</span>
   </div>
 
   <main class="app-shell">
@@ -20,8 +29,9 @@
       <div class="hud-player">
         <div id="hud-avatar"></div>
         <div>
-          <h2 id="hud-player-name">Aventurero</h2>
+          <h2 id="hud-player-name">Flacuchis</h2>
           <small id="hud-player-rank">Nv.1 Aprendiz Numérico</small>
+          <div class="hud-xp-mini"><div id="hud-xp-mini-fill" class="hud-xp-mini-fill" style="width:0%"></div></div>
         </div>
       </div>
 
@@ -33,6 +43,20 @@
         <a href="./index.html" class="btn btn-ghost" style="padding:8px 14px;font-size:0.9rem;">👤 Perfil</a>
       </div>
     </header>
+
+    <!-- Banner de Continuar Aventura en 1 clic -->
+    <section class="map-banner-cta">
+      <div class="map-banner-left">
+        <div id="banner-hero-avatar"></div>
+        <div>
+          <h2 id="banner-greeting">¡Hola, Flacuchis! ¿Listo para el reto?</h2>
+          <p id="banner-quest-info">Tu siguiente misión te espera con estrellas y monedas.</p>
+        </div>
+      </div>
+      <button id="btn-map-quickplay" type="button" class="btn btn-warning" style="font-size:1.05rem;padding:13px 22px;">
+        ⚡ ¡Jugar Ahora!
+      </button>
+    </section>
 
     <section class="map-layout">
       <!-- 15 Islas / Niveles -->

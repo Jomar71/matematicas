@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Flacuchis, avatar aventurero de matemáticas">
+  <defs>
+    <linearGradient id="flacBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="flacCape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A90E2"/>
+      <stop offset="100%" stop-color="#9013FE"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo circular -->
+  <circle cx="60" cy="60" r="56" fill="url(#flacBg)" stroke="#4A90E2" stroke-width="4"/>
+  <!-- Destellos matemáticos -->
+  <text x="16" y="34" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="14" fill="#F5A623">+</text>
+  <text x="95" y="32" font-family="Nunito, system-ui, sans-serif" font-weight="900" font-size="14" fill="#9013FE">×</text>
+  <polygon points="100,82 102,87 107,87.5 103,91 104,96 100,93 96,96 97,91 93,87.5 98,87" fill="#FFD700"/>
+  <!-- Capa y torso esbelto ("Flacuchis") -->
+  <path d="M34 106 Q38 78 60 76 Q82 78 86 106 Z" fill="url(#flacCape)"/>
+  <path d="M46 106 L50 82 L70 82 L74 106 Z" fill="#FFFFFF" opacity="0.22"/>
+  <!-- Bufanda mágica -->
+  <path d="M42 76 Q60 86 78 76 Q75 85 60 87 Q45 85 42 76 Z" fill="#F5A623"/>
+  <path d="M68 82 L77 97 L69 100 L63 85 Z" fill="#F5A623"/>
+  <!-- Cuello delgado -->
+  <rect x="55" y="65" width="10" height="14" rx="5" fill="#FCD5B5"/>
+  <!-- Cabeza alargada amigable -->
+  <ellipse cx="60" cy="48" rx="20" ry="22" fill="#FCD5B5" stroke="#E0A97E" stroke-width="2"/>
+  <!-- Orejas -->
+  <circle cx="39" cy="50" r="4.5" fill="#FCD5B5"/>
+  <circle cx="81" cy="50" r="4.5" fill="#FCD5B5"/>
+  <!-- Cabello divertido y despeinado -->
+  <path d="M39 42 Q40 20 60 20 Q80 20 81 42 Q75 30 67 32 Q62 24 55 31 Q46 28 39 42 Z" fill="#3B2314"/>
+  <path d="M54 22 Q58 10 66 19 Q61 17 59 23 Z" fill="#3B2314"/>
+  <!-- Lentes aventureros -->
+  <rect x="43" y="42" width="15" height="12" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <rect x="62" y="42" width="15" height="12" rx="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <line x1="58" y1="48" x2="62" y2="48" stroke="#1E293B" stroke-width="2.5"/>
+  <!-- Ojos expresivos -->
+  <circle cx="51" cy="48" r="3.2" fill="#1E293B"/>
+  <circle cx="69" cy="48" r="3.2" fill="#1E293B"/>
+  <circle cx="52.2" cy="46.8" r="1.1" fill="#FFFFFF"/>
+  <circle cx="70.2" cy="46.8" r="1.1" fill="#FFFFFF"/>
+  <!-- Mejillas y gran sonrisa -->
+  <ellipse cx="45" cy="57" rx="3.2" ry="1.8" fill="#FB7185" opacity="0.55"/>
+  <ellipse cx="75" cy="57" rx="3.2" ry="1.8" fill="#FB7185" opacity="0.55"/>
+  <path d="M51 58 Q60 66 69 58" fill="none" stroke="#9A3412" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Insignia estrella en el pecho -->
+  <polygon points="60,89 62,94 67,94.5 63,97.5 64.5,102 60,99.5 55.5,102 57,97.5 53,94.5 58,94" fill="#FFD700"/>
+</svg>

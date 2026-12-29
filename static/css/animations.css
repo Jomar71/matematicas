@@ -63,6 +63,39 @@
   animation: popIn 0.28s ease-out both;
 }
 
+@keyframes mathDrift {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-16px) rotate(8deg); }
+}
+
+@keyframes floatUpFade {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.75); }
+  25% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -74px) scale(1); }
+}
+
+.floating-reward {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  z-index: 2500;
+  pointer-events: none;
+  background: linear-gradient(90deg, #7ED321, #4A90E2);
+  color: #fff;
+  font-family: var(--mq-font);
+  font-weight: 900;
+  font-size: 1.35rem;
+  padding: 8px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  animation: floatUpFade 1.1s ease-out forwards;
+}
+
+.floating-reward.floating-gold {
+  background: linear-gradient(90deg, #F5A623, #FFD700);
+  color: #78350F;
+}
+
 .island-node.current-focus.unlocked {
   animation: pulseRing 2.2s infinite;
 }

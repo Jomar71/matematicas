@@ -145,9 +145,9 @@ window.MateQuest.Storage = (function () {
     const today = getTodayString();
     return {
       perfil: {
-        nombre: (perfil && perfil.nombre) || "",
+        nombre: (perfil && perfil.nombre) || "Flacuchis",
         color: (perfil && perfil.color) || "#4A90E2",
-        icono: (perfil && perfil.icono) || "dragon"
+        icono: (perfil && perfil.icono) || "flacuchis"
       },
       xpTotal: 0,
       monedas: 15, // Monedas iniciales de bienvenida (permite probar pistas)
@@ -249,11 +249,22 @@ window.MateQuest.Storage = (function () {
 
   function createProfile(nombre, color, icono) {
     const state = createDefaultSave({
-      nombre: nombre.trim() || "Aventurero",
+      nombre: (nombre || "").trim() || "Flacuchis",
       color: color || "#4A90E2",
-      icono: icono || "dragon"
+      icono: icono || "flacuchis"
     });
     save(state);
+    return state;
+  }
+
+  /**
+   * Garantiza que el avatar "Flacuchis" exista listo para jugar en el primer ingreso
+   */
+  function ensureDefaultProfile() {
+    let state = load();
+    if (!state || !state.perfil || !state.perfil.nombre) {
+      state = createProfile("Flacuchis", "#4A90E2", "flacuchis");
+    }
     return state;
   }
 
@@ -507,6 +518,7 @@ window.MateQuest.Storage = (function () {
     load,
     save,
     createProfile,
+    ensureDefaultProfile,
     updateProfile,
     resetAll,
     isLevelUnlocked,

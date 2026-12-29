@@ -36,12 +36,7 @@ window.MateQuest.Game = (function () {
   function init() {
     const Storage = window.MateQuest.Storage;
     const UI = window.MateQuest.UI;
-    const state = Storage.load();
-
-    if (!state || !state.perfil || !state.perfil.nombre) {
-      window.location.href = "./index.html";
-      return;
-    }
+    const state = Storage.ensureDefaultProfile();
 
     const q = getQueryParams();
     let levelId = Number.isInteger(q.level) ? q.level : state.ultimoNivel || 1;
@@ -242,10 +237,26 @@ window.MateQuest.Game = (function () {
 
   function renderMascot(mood, text) {
     const UI = window.MateQuest.UI;
+    const Storage = window.MateQuest.Storage;
+    const state = Storage.load();
+    const playerBox = document.getElementById("game-player-avatar");
     const mascotBox = document.getElementById("game-mascot-avatar");
     const bubble = document.getElementById("game-mascot-text");
+    const comboPill = document.getElementById("hud-combo-pill");
+
+    if (playerBox && state && state.perfil) {
+      playerBox.innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-sm", mood);
+    }
     if (mascotBox) mascotBox.innerHTML = UI.getMascotSVG(mood);
     if (bubble && text) bubble.textContent = text;
+    if (comboPill && session) {
+      if (session.streak >= 2) {
+        comboPill.hidden = false;
+        comboPill.textContent = session.streak >= 3 ? `🔥 ¡COMBO x${session.streak}!` : `🔥 Racha x${session.streak}`;
+      } else {
+        comboPill.hidden = true;
+      }
+    }
   }
 
   function renderCurrentQuestion() {
@@ -496,8 +507,10 @@ window.MateQuest.Game = (function () {
 
       UI.Sound.correct();
       UI.launchConfetti("small");
+      UI.showFloatingReward(streakMsg ? `🔥 ¡COMBO! +${gained} XP` : `+${gained} XP ⭐`, Boolean(streakMsg));
       if (targetEl) targetEl.classList.add("answer-correct");
-      renderMascot("excited", `¡Excelente! +${gained} XP.${streakMsg}`);
+      const heroName = (state && state.perfil && state.perfil.nombre) || "Flacuchis";
+      renderMascot("excited", `¡Genial, ${heroName}! +${gained} XP.${streakMsg}`);
       renderHUD();
 
       setTimeout(() => {

@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MateQuest — Aventura RPG de Matemáticas</title>
+  <title>MateQuest — Aventura RPG de Matemáticas con Flacuchis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/main.css">
   <link rel="stylesheet" href="./static/css/animations.css">
 </head>
@@ -12,6 +15,12 @@
     <div class="bg-bubble b1"></div>
     <div class="bg-bubble b2"></div>
     <div class="bg-bubble b3"></div>
+    <span class="math-floater m1">+</span>
+    <span class="math-floater m2">×</span>
+    <span class="math-floater m3">÷</span>
+    <span class="math-floater m4">%</span>
+    <span class="math-floater m5">★</span>
+    <span class="math-floater m6">½</span>
   </div>
 
   <main class="app-shell">
@@ -38,46 +47,57 @@
         </ul>
       </article>
 
-      <!-- Tarjeta de perfil existente (si ya hay guardado en localStorage) -->
-      <article id="existing-profile-card" class="card anim-pop-in" hidden>
+      <!-- Tarjeta de perfil activo ("Flacuchis" listo para jugar) -->
+      <article id="existing-profile-card" class="card hero-showcase-card anim-pop-in" hidden>
+        <div class="hero-badge-ribbon">⚔️ HÉROE LISTO PARA LA AVENTURA</div>
         <div class="profile-summary-head">
-          <div id="saved-avatar"></div>
+          <div id="saved-avatar" class="anim-float"></div>
           <div>
-            <h2 id="saved-name" style="margin:0;">Aventurero</h2>
-            <div id="saved-rank" style="color:#9013FE;font-weight:800;margin-top:4px;">Nivel 1</div>
+            <h2 id="saved-name" style="margin:0;font-size:1.75rem;">Flacuchis</h2>
+            <div id="saved-rank" style="color:#9013FE;font-weight:800;margin-top:4px;">Nivel 1 · Aprendiz Numérico</div>
+          </div>
+        </div>
+
+        <div class="xp-progress-wrap">
+          <div class="xp-progress-label">
+            <span>Progreso al siguiente rango</span>
+            <span id="saved-xp-next">0%</span>
+          </div>
+          <div class="xp-progress-track">
+            <div id="saved-xp-bar" class="xp-progress-fill" style="width:0%"></div>
           </div>
         </div>
 
         <div class="profile-stats-grid">
           <div class="mini-stat"><span>⭐ Estrellas Totales</span><strong id="saved-stars">0/180</strong></div>
-          <div class="mini-stat"><span>🪙 Monedas</span><strong id="saved-coins">0</strong></div>
+          <div class="mini-stat"><span>🪙 Monedas</span><strong id="saved-coins">15</strong></div>
           <div class="mini-stat"><span>⚡ Experiencia</span><strong id="saved-xp">0 XP</strong></div>
           <div class="mini-stat"><span>🔥 Racha Diaria</span><strong id="saved-streak">1 día</strong></div>
         </div>
 
         <div class="action-stack">
-          <button id="btn-continue-adventure" type="button" class="btn btn-primary">
-            🗺️ Ir al Mapa del Mundo
+          <button id="btn-resume-last" type="button" class="btn btn-success btn-hero-play">
+            🚀 ¡A Jugar, Flacuchis! (Nivel 1 - Subnivel 1)
           </button>
-          <button id="btn-resume-last" type="button" class="btn btn-success">
-            ⚡ Seguir mi último subnivel
+          <button id="btn-continue-adventure" type="button" class="btn btn-primary">
+            🗺️ Explorar el Mapa de 15 Mundos
           </button>
           <div class="action-row">
-            <button id="btn-edit-profile" type="button" class="btn btn-ghost" style="flex:1;">✏️ Editar Avatar</button>
-            <button id="btn-reset-save" type="button" class="btn btn-danger-ghost" style="flex:1;">🗑️ Nueva Partida</button>
+            <button id="btn-edit-profile" type="button" class="btn btn-ghost" style="flex:1;">🎨 Personalizar Avatar</button>
+            <button id="btn-reset-save" type="button" class="btn btn-danger-ghost" style="flex:1;">🔄 Reiniciar Progreso</button>
           </div>
         </div>
       </article>
 
       <!-- Tarjeta de creación / edición de perfil -->
       <article id="create-profile-card" class="card anim-pop-in">
-        <h2 style="margin-top:0;">Crea tu Avatar de Aventurero</h2>
+        <h2 style="margin-top:0;">Personaliza tu Héroe Matemático</h2>
         <form id="profile-form">
           <div class="avatar-preview-row">
-            <div id="avatar-preview"></div>
+            <div id="avatar-preview" class="anim-float"></div>
             <div style="flex:1;">
-              <label for="player-name" class="form-label" style="margin-top:0;">Tu nombre</label>
-              <input id="player-name" class="text-input" type="text" maxlength="20" placeholder="Ej. Valentina, Diego..." required>
+              <label for="player-name" class="form-label" style="margin-top:0;">Nombre del avatar</label>
+              <input id="player-name" class="text-input" type="text" maxlength="20" value="Flacuchis" placeholder="Ej. Flacuchis" required>
             </div>
           </div>
 

@@ -17,7 +17,7 @@ window.MateQuest.App = (function () {
   ];
 
   let selectedColor = AVATAR_COLORS[0].hex;
-  let selectedIcon = "dragon";
+  let selectedIcon = "flacuchis";
   let activeModalLevelId = null;
 
   function boot() {
@@ -37,27 +37,22 @@ window.MateQuest.App = (function () {
   function initIndexPage() {
     const Storage = window.MateQuest.Storage;
     const UI = window.MateQuest.UI;
-    const saved = Storage.load();
+    // Crea automáticamente el avatar "Flacuchis" si aún no existe guardado
+    const saved = Storage.ensureDefaultProfile();
 
     const mascotSlot = document.getElementById("index-mascot");
     if (mascotSlot) mascotSlot.innerHTML = UI.getMascotSVG("happy");
 
+    selectedColor = saved.perfil.color || selectedColor;
+    selectedIcon = saved.perfil.icono || "flacuchis";
     renderAvatarSelectors();
 
     const existingCard = document.getElementById("existing-profile-card");
     const createCard = document.getElementById("create-profile-card");
 
-    if (saved && saved.perfil && saved.perfil.nombre) {
-      selectedColor = saved.perfil.color || selectedColor;
-      selectedIcon = saved.perfil.icono || selectedIcon;
-      renderExistingProfile(saved);
-      if (existingCard) existingCard.hidden = false;
-      if (createCard) createCard.hidden = true;
-    } else {
-      if (existingCard) existingCard.hidden = true;
-      if (createCard) createCard.hidden = false;
-      updateAvatarPreview();
-    }
+    renderExistingProfile(saved);
+    if (existingCard) existingCard.hidden = false;
+    if (createCard) createCard.hidden = true;
 
     const form = document.getElementById("profile-form");
     if (form) {
@@ -132,7 +127,7 @@ window.MateQuest.App = (function () {
     const Storage = window.MateQuest.Storage;
     const rank = Storage.getPlayerRank(state.xpTotal);
 
-    document.getElementById("saved-avatar").innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-lg");
+    document.getElementById("saved-avatar").innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-xl", "happy");
     document.getElementById("saved-name").textContent = state.perfil.nombre;
     document.getElementById("saved-rank").textContent = `Nivel ${rank.level} · ${rank.title}`;
     document.getElementById("saved-stars").textContent = `${state.estrellasTotales}/180`;
@@ -140,9 +135,14 @@ window.MateQuest.App = (function () {
     document.getElementById("saved-xp").textContent = `${state.xpTotal} XP`;
     document.getElementById("saved-streak").textContent = `${state.rachaDiaria} día(s)`;
 
+    const xpNext = document.getElementById("saved-xp-next");
+    const xpBar = document.getElementById("saved-xp-bar");
+    if (xpNext) xpNext.textContent = `${rank.progressPct}%`;
+    if (xpBar) xpBar.style.width = `${rank.progressPct}%`;
+
     const lastBtn = document.getElementById("btn-resume-last");
     if (lastBtn) {
-      lastBtn.textContent = `⚡ Seguir Nivel ${state.ultimoNivel} - Subnivel ${state.ultimoSubnivel}`;
+      lastBtn.textContent = `🚀 ¡A Jugar, ${state.perfil.nombre}! (Nivel ${state.ultimoNivel} - Subnivel ${state.ultimoSubnivel})`;
     }
   }
 
@@ -201,18 +201,13 @@ window.MateQuest.App = (function () {
   // =========================================================================
   function initMapPage() {
     const Storage = window.MateQuest.Storage;
-    const state = Storage.load();
-
-    if (!state || !state.perfil || !state.perfil.nombre) {
-      window.location.href = "./index.html";
-      return;
-    }
+    const state = Storage.ensureDefaultProfile();
 
     renderMapHUD(state);
     renderWorldMap(state);
     renderDailyMissions(state);
     renderBadges(state);
-    bindMapEvents();
+    bindMapEvents(state);
   }
 
   function renderMapHUD(state) {
@@ -220,13 +215,28 @@ window.MateQuest.App = (function () {
     const Storage = window.MateQuest.Storage;
     const rank = Storage.getPlayerRank(state.xpTotal);
 
-    document.getElementById("hud-avatar").innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-sm");
+    document.getElementById("hud-avatar").innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-sm", "happy");
     document.getElementById("hud-player-name").textContent = state.perfil.nombre;
     document.getElementById("hud-player-rank").textContent = `Nv.${rank.level} ${rank.title}`;
     document.getElementById("hud-stars-count").textContent = `${state.estrellasTotales}/180`;
     document.getElementById("hud-coins-count").textContent = state.monedas;
     document.getElementById("hud-xp-count").textContent = `${state.xpTotal} XP`;
     document.getElementById("hud-streak-count").textContent = `${state.rachaDiaria}d`;
+
+    const miniFill = document.getElementById("hud-xp-mini-fill");
+    if (miniFill) miniFill.style.width = `${rank.progressPct}%`;
+
+    const bannerAvatar = document.getElementById("banner-hero-avatar");
+    if (bannerAvatar) bannerAvatar.innerHTML = UI.getAvatarHTML(state.perfil.icono, state.perfil.color, "avatar-lg", "excited");
+
+    const bannerGreeting = document.getElementById("banner-greeting");
+    if (bannerGreeting) bannerGreeting.textContent = `¡Hola, ${state.perfil.nombre}! ¿Listo para sumar estrellas?`;
+
+    const currentLvlCfg = window.MateQuest.LEVELS_CONFIG.levels.find((l) => l.id === state.ultimoNivel) || window.MateQuest.LEVELS_CONFIG.levels[0];
+    const bannerQuest = document.getElementById("banner-quest-info");
+    if (bannerQuest) {
+      bannerQuest.textContent = `Misión actual: Nivel ${state.ultimoNivel} (${currentLvlCfg.shortTitle}) · Subnivel ${state.ultimoSubnivel}`;
+    }
 
     const mascotTip = document.getElementById("map-mascot-icon");
     if (mascotTip) mascotTip.innerHTML = UI.getMascotSVG("happy");
@@ -260,6 +270,7 @@ window.MateQuest.App = (function () {
       card.disabled = !unlocked;
 
       card.innerHTML = `
+        ${state.ultimoNivel === lvl.id && unlocked ? `<span class="island-current-pill">⭐ TU MISIÓN</span>` : ""}
         <div class="island-top">
           <span class="island-number">Nivel ${lvl.id}</span>
           ${completed ? `<span class="island-crown" title="Nivel Perfecto 12/12">👑 12/12</span>` : ""}
@@ -378,7 +389,7 @@ window.MateQuest.App = (function () {
       .join("");
   }
 
-  function bindMapEvents() {
+  function bindMapEvents(state) {
     const modal = document.getElementById("sublevel-modal");
     const btnClose = document.getElementById("btn-close-submodal");
     if (btnClose && modal) {
@@ -389,6 +400,13 @@ window.MateQuest.App = (function () {
     if (modal) {
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.hidden = true;
+      });
+    }
+    const quickBtn = document.getElementById("btn-map-quickplay");
+    if (quickBtn && state) {
+      quickBtn.addEventListener("click", () => {
+        window.MateQuest.UI.Sound.click();
+        window.location.href = `./game.html?level=${state.ultimoNivel || 1}&sublevel=${state.ultimoSubnivel || 1}`;
       });
     }
   }
